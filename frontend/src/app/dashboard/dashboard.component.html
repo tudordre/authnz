@@ -1,0 +1,48 @@
+<div class="dashboard">
+  <header>
+    <div>
+      <h1>Dashboard</h1>
+      <p>
+        Signed in as
+        <strong>{{ user()?.username || user()?.email || 'user' }}</strong>
+      </p>
+      <p class="roles">Roles: {{ user()?.roles?.join(', ') || 'none' }}</p>
+    </div>
+    <button type="button" class="logout" (click)="logout()">Logout</button>
+  </header>
+
+  <section class="actions">
+    <article class="action-card">
+      <h2>Run as Member</h2>
+      <button type="button" (click)="runMember()">Run as Member</button>
+      @if (results()[1].status === 'success') {
+        <p class="success">{{ results()[1].message }}</p>
+      }
+      @if (results()[1].status === 'error') {
+        <p class="error">{{ results()[1].message }}</p>
+      }
+    </article>
+
+    <article class="action-card">
+      <h2>Run as Admin</h2>
+      <button type="button" (click)="runAdmin()">Run as Admin</button>
+      @if (results()[0].status === 'success') {
+        <p class="success">{{ results()[0].message }}</p>
+      }
+      @if (results()[0].status === 'error') {
+        <p class="error">{{ results()[0].message }}</p>
+      }
+    </article>
+
+    <article class="action-card">
+      <h2>Run as Super Admin</h2>
+      <button type="button" (click)="runSuperAdmin()">Run as Super Admin</button>
+      @if (results()[2].status === 'success') {
+        <p class="success">{{ results()[2].message }}</p>
+      }
+      @if (results()[2].status === 'error') {
+        <p class="error">{{ results()[2].message }}</p>
+      }
+    </article>
+  </section>
+</div>

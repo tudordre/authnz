@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: authnz
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/authnz}
+    username: ${SPRING_DATASOURCE_USERNAME:authnz}
+    password: ${SPRING_DATASOURCE_PASSWORD:authnz}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+  flyway:
+    enabled: true
+
+authnz:
+  issuer-uri: ${AUTHNZ_ISSUER_URI:http://localhost:8080}
+  frontend-url: ${AUTHNZ_FRONTEND_URL:http://localhost:4200}
+  jwt:
+    access-token-ttl: PT15M
+    refresh-token-ttl: P7D
+
+server:
+  port: 8080
