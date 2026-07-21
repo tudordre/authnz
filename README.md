@@ -1,4 +1,4 @@
-# AuthNZ
+# Java Spring service with authentication, Authorization, OAuth 2.0, OIDC
 
 Full-stack authentication and authorization demo with Spring Boot 4, Angular, PostgreSQL, Flyway, and Docker Compose.
 
